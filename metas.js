@@ -12,22 +12,22 @@ export const CORES = {
   azul:     { nome: 'Azul',     quer: 'serenidade',   alto: '#12366A', meio: '#5C90C2', baixo: '#F8D6BC', brilho: '#FFE9D2', noite: '#0A1E42' },
 };
 
-export const PASSOS = ['despedida', 'rumo', 'promessa'];
+export const PASSOS = [['Despedida', 'lua'], ['Rumo', 'bussola'], ['Promessa', 'sol']];
 
 // tipo: nota (0 a 10), texto, duelo (0 ou 1), promessa (true)
 export const TOQUES = [
   { passo: 0, tipo: 'nota', pergunta: 'Que nota você dá para 2026?' },
-  { passo: 0, tipo: 'texto', rotulo: 'Fica em 2026', pergunta: 'O que não entra em 2027?', ideias: ['A pressa', 'Reunião que era e-mail', 'Dizer sim para tudo', 'O medo de começar'] },
-  { passo: 1, tipo: 'duelo', pergunta: 'O que faz mais falta?', opcoes: ['Dinheiro', 'Tempo'] },
-  { passo: 1, tipo: 'duelo', pergunta: 'Como você entra no mar?', opcoes: ['Molho o pé antes', 'Corro e mergulho'] },
-  { passo: 1, tipo: 'duelo', pergunta: 'E quem vai junto?', opcoes: ['A turma toda', 'Só eu e o horizonte'] },
-  { passo: 1, tipo: 'texto', rotulo: 'Fazer mais', pergunta: 'O que você quer fazer mais?', ideias: ['Dormir cedo', 'Dançar', 'Ler até o fim', 'Ir à praia'] },
-  { passo: 1, tipo: 'texto', rotulo: 'Vitória no trabalho', pergunta: 'Que vitória no trabalho merece um brinde?', ideias: ['Uma promoção', 'Um emprego novo', 'Meu próprio negócio', 'Sair no horário'] },
-  { passo: 1, tipo: 'texto', rotulo: 'Aprender', pergunta: 'O que você quer aprender?', ideias: ['Inglês, de vez', 'Usar IA', 'Falar em público', 'Excel sem pedir socorro'] },
-  { passo: 1, tipo: 'texto', rotulo: 'Conhecer', pergunta: 'Que lugar precisa conhecer você?', ideias: ['Lençóis Maranhenses', 'Japão', 'A cidade dos meus avós', 'A academia do bairro'] },
-  { passo: 1, tipo: 'texto', rotulo: 'Meu dinheiro', pergunta: 'Que boa notícia o seu dinheiro vai dar?', ideias: ['Dívida zerada', 'Reserva de emergência', 'Viagem paga à vista', 'Sobrou no fim do mês'] },
+  { passo: 0, tipo: 'texto', rotulo: 'Fica em 2026', icone: 'lua', pergunta: 'O que não entra em 2027?', ideias: ['A pressa', 'Reunião que era e-mail', 'Dizer sim para tudo', 'O medo de começar'] },
+  { passo: 1, tipo: 'duelo', pergunta: 'O que faz mais falta?', opcoes: ['Dinheiro', 'Tempo'], icones: ['moeda', 'ampulheta'] },
+  { passo: 1, tipo: 'duelo', pergunta: 'Como você entra no mar?', opcoes: ['Molho o pé antes', 'Corro e mergulho'], icones: ['gota', 'onda'] },
+  { passo: 1, tipo: 'duelo', pergunta: 'E quem vai junto?', opcoes: ['A turma toda', 'Só eu e o horizonte'], icones: ['turma', 'horizonte'] },
+  { passo: 1, tipo: 'texto', rotulo: 'Fazer mais', icone: 'coracao', pergunta: 'O que você quer fazer mais?', ideias: ['Dormir cedo', 'Dançar', 'Ler até o fim', 'Ir à praia'] },
+  { passo: 1, tipo: 'texto', rotulo: 'Vitória no trabalho', icone: 'taca', pergunta: 'Que vitória no trabalho merece um brinde?', ideias: ['Uma promoção', 'Um emprego novo', 'Meu próprio negócio', 'Sair no horário'] },
+  { passo: 1, tipo: 'texto', rotulo: 'Aprender', icone: 'livro', pergunta: 'O que você quer aprender?', ideias: ['Inglês, de vez', 'Usar IA', 'Falar em público', 'Excel sem pedir socorro'] },
+  { passo: 1, tipo: 'texto', rotulo: 'Conhecer', icone: 'pino', pergunta: 'Que lugar precisa conhecer você?', ideias: ['Lençóis Maranhenses', 'Japão', 'A cidade dos meus avós', 'A academia do bairro'] },
+  { passo: 1, tipo: 'texto', rotulo: 'Meu dinheiro', icone: 'moeda', pergunta: 'Que boa notícia o seu dinheiro vai dar?', ideias: ['Dívida zerada', 'Reserva de emergência', 'Viagem paga à vista', 'Sobrou no fim do mês'] },
   { passo: 2, tipo: 'texto', palavra: true, pergunta: 'Se 2027 coubesse em uma palavra?', ideias: ['Coragem', 'Leveza', 'Foco', 'Presença', 'Recomeço', 'Alegria'] },
-  { passo: 2, tipo: 'promessa', pergunta: 'Agora segure e prometa: pelo menos uma sai do papel.' },
+  { passo: 2, tipo: 'promessa', pergunta: 'Segure o sol e prometa: pelo menos uma sai do papel.' },
 ];
 export const FIM = TOQUES.length + 1;
 const PALAVRA = TOQUES.findIndex((t) => t.palavra);
@@ -38,15 +38,15 @@ const NOTAS = [[2, 'Sobreviveu. Isso já conta.'], [4, 'Teve segunda-feira demai
 export const comentario = (nota) => NOTAS.find(([ate]) => nota <= ate)[1];
 
 const TIPOS = [
-  [['Farol', 'Enxerga longe e não perde a rota.'], ['Onda grande', 'Não espera o mar acalmar.']],
-  [['Maré cheia', 'Chega aos poucos e toma a praia.'], ['Mar aberto', 'Quer espaço para descobrir.']],
+  [['Farol', 'Enxerga longe e não perde a rota.', 'farol'], ['Onda grande', 'Não espera o mar acalmar.', 'onda']],
+  [['Maré cheia', 'Chega aos poucos e toma a praia.', 'mare'], ['Mar aberto', 'Quer espaço para descobrir.', 'veleiro']],
 ];
 // Precisa dos três duelos; o último só muda a companhia.
 export function tipoDoAno(respostas) {
   const [falta, entrada, junto] = DUELOS.map((i) => respostas[i]);
   if ([falta, entrada, junto].some((r) => r !== 0 && r !== 1)) return null;
-  const [nome, frase] = TIPOS[falta][entrada];
-  return { nome, frase: `${frase} ${junto ? 'No próprio ritmo.' : 'E leva a turma.'}` };
+  const [nome, frase, icone] = TIPOS[falta][entrada];
+  return { nome, icone, frase: `${frase} ${junto ? 'No próprio ritmo.' : 'E leva a turma.'}` };
 }
 
 export const limite = (i) => (TOQUES[i].palavra ? 14 : MAX);
@@ -79,7 +79,7 @@ export function recuperar(texto) {
 
 // As linhas do pôster. A secreta não leva o texto nem o tamanho dele.
 export const metas = (e) => TOQUES.flatMap((t, i) => (t.rotulo && e.respostas[i]
-  ? [{ i, rotulo: t.rotulo, secreta: e.secretas[i], texto: e.secretas[i] ? '' : e.respostas[i] }] : []));
+  ? [{ i, rotulo: t.rotulo, icone: t.icone, secreta: e.secretas[i], texto: e.secretas[i] ? '' : e.respostas[i] }] : []));
 
 export function email(e, data, url) {
   const tipo = tipoDoAno(e.respostas), linhas = [];

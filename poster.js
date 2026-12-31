@@ -1,3 +1,4 @@
+import { ICONES } from './icones.js';
 import { ANO, convite, metas, palavra, tipoDoAno } from './metas.js';
 import { praia } from './praia.js';
 
@@ -18,6 +19,14 @@ function caber(ctx, texto, tam, larg, familia = LETRA, peso = 400) {
   ctx.font = `${peso} ${tam}px ${familia}`;
   const w = ctx.measureText(texto).width;
   if (w > larg) ctx.font = `${peso} ${Math.floor((tam * larg) / w)}px ${familia}`;
+}
+
+function icone(ctx, nome, x, y, tam) {
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(tam / 24, tam / 24);
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.4; ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.stroke(new Path2D(ICONES[nome]));
+  ctx.restore();
 }
 
 export function poster(ctx, formato, estado, cor, hoje = new Date()) {
@@ -55,13 +64,14 @@ export function poster(ctx, formato, estado, cor, hoje = new Date()) {
     ctx.fillText(frase, X, f.tipo);
   }
 
-  metas(estado).forEach(({ rotulo, texto, secreta }, i) => {
+  const recuo = f.passo * 0.8; // coluna dos ícones
+  metas(estado).forEach(({ rotulo, texto, icone: nome }, i) => {
     const y = f.lista + i * f.passo;
-    ctx.font = `600 ${f.rotulo}px ${TEXTO}`;
-    ctx.fillText(rotulo, X, y);
-    caber(ctx, texto || 'é segredo', f.meta, larg);
-    ctx.fillText(texto || 'é segredo', X, y + f.meta * 0.91);
-    if (secreta) ctx.fillRect(X + ctx.measureText('é segredo').width + 24, y + f.meta * 0.71, 150, 2);
+    icone(ctx, texto ? nome : 'oculto', X, y - f.rotulo * 0.42, f.passo * 0.54);
+    ctx.font = `500 ${f.rotulo}px ${TEXTO}`;
+    ctx.fillText(rotulo, X + recuo, y);
+    caber(ctx, texto || 'é segredo', f.meta, larg - recuo);
+    ctx.fillText(texto || 'é segredo', X + recuo, y + f.meta * 0.91);
   });
 
   ctx.font = `400 ${f.fim}px ${LETRA}`;

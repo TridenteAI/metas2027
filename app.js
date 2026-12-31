@@ -1,8 +1,10 @@
 import { ANO, CORES, FIM, PASSOS, TOQUES, ULTIMO_DUELO, comentario, convite, email, limite, limpar, linkApp, linkGmail, metas, novo, recuperar, tipoDoAno } from './metas.js';
+import { svg } from './icones.js';
 import { praia } from './praia.js';
 import { logoPronto, poster } from './poster.js';
 
 const $ = (id) => document.getElementById(id);
+for (const el of document.querySelectorAll('[data-ic]')) el.innerHTML = svg(el.dataset.ic);
 const CHAVE = 'tridente-metas-2027';
 const parado = matchMedia('(prefers-reduced-motion: reduce)');
 const url = location.origin + location.pathname.replace(/index\.html$/, '');
@@ -69,11 +71,7 @@ function mostrar(focar = true) {
   }
 }
 
-$('passos').append(...PASSOS.map((nome) => {
-  const li = document.createElement('li');
-  li.innerHTML = `<i><b></b></i>${nome}`;
-  return li;
-}));
+$('passos').innerHTML = PASSOS.map(() => '<i><b></b></i>').join('');
 
 function botao(texto, aoTocar) {
   const b = document.createElement('button');
@@ -89,27 +87,29 @@ function medirNota() {
 }
 function montarToque(t, i) {
   const r = estado.respostas[i];
-  $('conta').textContent = `${i + 1} de ${TOQUES.length}`;
-  [...$('passos').children].forEach((li, p) => {
+  const [nome, icone] = PASSOS[t.passo];
+  $('passo').children[0].innerHTML = svg(icone);
+  $('passo').children[1].textContent = nome;
+  $('conta').textContent = `, pergunta ${i + 1} de ${TOQUES.length}`;
+  [...$('passos').children].forEach((barra, p) => {
     const deste = TOQUES.flatMap((x, n) => (x.passo === p ? [n] : []));
-    li.style.setProperty('--parte', deste.filter((n) => n <= i).length / deste.length);
-    li.toggleAttribute('data-aqui', t.passo === p);
-    if (t.passo === p) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    barra.style.setProperty('--parte', deste.filter((n) => n <= i).length / deste.length);
   });
   $('tipo').hidden = true;
-  $('form-meta').hidden = false;
+  $('form-meta').hidden = $('passo').hidden = $('passar').hidden = false;
   $('pergunta').textContent = t.pergunta;
   $('nota').hidden = t.tipo !== 'nota';
   $('duelo').hidden = t.tipo !== 'duelo';
   $('texto').hidden = t.tipo !== 'texto';
-  $('prometer').hidden = t.tipo !== 'promessa';
-  $('continuar').hidden = t.tipo === 'duelo' || t.tipo === 'promessa';
-  $('passar').textContent = t.tipo === 'promessa' ? 'Terminar sem prometer' : 'Deixar passar';
+  $('promessa').hidden = t.tipo !== 'promessa';
+  $('dica').textContent = '';
   $('aviso').textContent = '';
   if (t.tipo === 'nota') { $('regua').value = r ?? 5; medirNota(); }
   if (t.tipo === 'duelo') {
     $('duelo').replaceChildren(...t.opcoes.map((o, n) => {
-      const b = botao(o, () => responder(n, o));
+      const b = botao('', () => responder(n, o));
+      b.innerHTML = svg(t.icones[n]);
+      b.append(o);
       if (r !== null) b.setAttribute('aria-pressed', r === n);
       return b;
     }));
@@ -136,7 +136,8 @@ function ir(onde) {
   if (falta) $('aviso').textContent = 'Falta uma meta para o sol nascer. Pode ser pequena.';
 }
 function revelar(tipo) {
-  $('form-meta').hidden = true;
+  $('form-meta').hidden = $('passo').hidden = $('passar').hidden = true;
+  $('tipo').firstElementChild.innerHTML = svg(tipo.icone);
   $('tipo').hidden = false;
   $('tipo').querySelector('h2').textContent = tipo.nome;
   $('tipo-frase').textContent = tipo.frase;
@@ -169,7 +170,7 @@ function responder(valor, dito) {
 
 $('cores').append(...Object.entries(CORES).map(([id, c]) => {
   const l = document.createElement('label');
-  l.innerHTML = `<input type="radio" name="cor" value="${id}"><i style="background:linear-gradient(${c.alto},${c.meio} 45%,${c.baixo} 85%)"></i><span>${c.nome}</span>`;
+  l.innerHTML = `<input type="radio" name="cor" value="${id}"><i style="background:linear-gradient(${c.alto},${c.meio} 45%,${c.baixo} 85%)"></i><span class="so-leitor">${c.nome}</span>`;
   l.firstChild.checked = id === estado.cor;
   l.firstChild.onchange = () => { estado.cor = id; vestir(); guardar(); pintar(performance.now(), true); };
   return l;
@@ -182,7 +183,7 @@ $('form-meta').onsubmit = (ev) => {
   if (t.tipo !== 'texto') return;
   const texto = limpar($('meta').value, limite(estado.onde - 1));
   if (texto) return responder(texto, texto);
-  $('aviso').textContent = 'Escreva a sua, toque numa ideia ou deixe passar.';
+  $('aviso').textContent = 'Escreva a sua, toque numa ideia ou pule.';
   $('meta').focus();
 };
 $('regua').oninput = medirNota;
@@ -207,11 +208,11 @@ function soltar() {
   clearTimeout(relogio);
   prometendo = false;
   $('prometer').classList.remove('segurando');
-  $('prometer').firstChild.textContent = 'Quase. Segure até encher';
+  $('dica').textContent = 'Quase. Segure até o anel fechar.';
 }
 function prometer() {
   soltar();
-  $('prometer').firstChild.textContent = 'Segure para prometer';
+  $('dica').textContent = '';
   navigator.vibrate?.(40);
   responder(true, 'Prometido');
 }
@@ -234,27 +235,37 @@ function desenhar() {
   $('poster').alt = [`Pôster das suas metas para ${ANO}`, tipo?.nome, ...metas(estado).map((m) => `${m.rotulo}: ${m.texto || 'é segredo'}`)].filter(Boolean).join('. ');
 }
 
+function linha(b, icone, texto, acao) {
+  const span = document.createElement('span');
+  span.textContent = texto;
+  b.innerHTML = svg(icone) + svg(acao);
+  b.firstChild.after(span);
+  return b;
+}
 let editando = false; // no fim, o toque na resposta abre a onda dela em vez de virar segredo
 function montarFim() {
   $('nome').value = estado.nome;
-  $('modo').textContent = editando ? 'Toque na resposta que quer mudar' : 'Toque no que deve virar segredo no pôster';
-  $('mudar').textContent = editando ? 'Deixar como está' : 'Mudar alguma resposta';
+  $('modo').textContent = editando ? 'Toque para mudar' : 'Toque para virar segredo na imagem';
+  $('mudar').textContent = editando ? 'Deixar como está' : 'Mudar uma resposta';
   $('segredos').replaceChildren(...(editando
     ? TOQUES.flatMap((t, i) => {
       if (t.tipo === 'promessa') return [];
       const r = estado.respostas[i], cheia = r !== null && r !== '';
       const dita = t.tipo === 'nota' ? `Nota ${r}` : t.tipo === 'duelo' ? t.opcoes[r] : r;
-      return [botao(cheia ? dita : `${t.rotulo ? `${t.rotulo}:` : t.pergunta} em branco`, () => { estado.onde = i + 1; mostrar(); })];
+      const b = botao('', () => { estado.onde = i + 1; mostrar(); });
+      return [linha(b, cheia ? t.icones?.[r] || t.icone || 'sol' : t.icone || 'sol', cheia ? dita : `${t.rotulo || t.pergunta} (em branco)`, 'lapis')];
     })
-    : metas(estado).map(({ i }) => {
+    : metas(estado).map(({ i, icone }) => {
       const b = botao('', () => {
         estado.secretas[i] = !estado.secretas[i];
-        b.setAttribute('aria-pressed', estado.secretas[i]);
+        vestirLinha();
         guardar(); desenhar();
       });
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-13 20 0-10 13-20 0Z"/><circle cx="12" cy="12" r="2.6"/><path class="corte" d="M4 21 20 3"/></svg>';
-      b.append(estado.respostas[i]);
-      b.setAttribute('aria-pressed', estado.secretas[i]);
+      const vestirLinha = () => {
+        linha(b, icone, estado.respostas[i], estado.secretas[i] ? 'oculto' : 'olho');
+        b.setAttribute('aria-pressed', estado.secretas[i]);
+      };
+      vestirLinha();
       return b;
     })));
   desenhar();
@@ -301,8 +312,8 @@ if (!navigator.canShare?.({ files: [new File([''], 'a.jpg', { type: 'image/jpeg'
 $('link').onclick = async () => {
   try {
     await navigator.clipboard.writeText(url);
-    $('link').textContent = 'Link copiado';
-  } catch { $('link').textContent = url; } // sem permissão, o endereço fica à mostra para copiar à mão
+    $('aviso-poster').textContent = 'Link copiado. Cole no adesivo de link do story.';
+  } catch { $('aviso-poster').textContent = url; } // sem permissão, o endereço fica à mostra para copiar à mão
 };
 
 const mensagem = () => email(estado, new Date().toLocaleDateString('pt-BR'), url);

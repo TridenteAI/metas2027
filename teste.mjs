@@ -1,16 +1,21 @@
 // node teste.mjs
 import assert from 'node:assert/strict';
-import { CORES, FIM, TOQUES, comentario, convite, email, limite, limpar, linkApp, linkGmail, metas, novo, recuperar, tipoDoAno } from './metas.js';
+import { ICONES } from './icones.js';
+import { CORES, FIM, PASSOS, TOQUES, comentario, convite, email, limite, limpar, linkApp, linkGmail, metas, novo, recuperar, tipoDoAno } from './metas.js';
 
 assert.equal(TOQUES.length, 12);
 TOQUES.forEach((t, i) => (t.ideias || []).forEach((x) => assert.equal(limpar(x, limite(i)), x, `ideia longa demais: ${x}`)));
 for (let n = 0; n <= 10; n++) assert.ok(comentario(n));
+
+// todo ícone citado existe
+for (const n of [...PASSOS.map((p) => p[1]), ...TOQUES.flatMap((t) => [t.icone, ...(t.icones || [])]).filter(Boolean)]) assert.ok(ICONES[n], n);
 
 // as oito combinações dos duelos dão um tipo; faltando uma, não dá
 const com = (a, b, c) => { const r = novo().respostas; [r[2], r[3], r[4]] = [a, b, c]; return r; };
 const tipos = new Set();
 for (const a of [0, 1]) for (const b of [0, 1]) for (const c of [0, 1]) tipos.add(tipoDoAno(com(a, b, c)).nome + tipoDoAno(com(a, b, c)).frase);
 assert.equal(tipos.size, 8);
+for (const a of [0, 1]) for (const b of [0, 1]) assert.ok(ICONES[tipoDoAno(com(a, b, 0)).icone]);
 assert.equal(tipoDoAno(com(0, 1, null)), null);
 
 const e = { ...novo(), cor: 'azul', onde: FIM, nome: 'Ana & Zé' };

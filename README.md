@@ -13,6 +13,7 @@ Página estática, sem servidor, cadastro nem coleta de dados. As respostas fica
 - `metas.js`: perguntas, tipos de ano, textos e e-mail. É aqui que se muda o conteúdo.
 - `praia.js`: a paisagem, desenhada em WebGL.
 - `poster.js`: a imagem para compartilhar.
+- `icones.js`: os ícones da tela e da imagem.
 - `app.js`: telas e interações.
 - `teste.mjs`: `node teste.mjs`.
 
