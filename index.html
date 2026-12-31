@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tridente Metas 2027</title>
+<meta name="description" content="Três passos para se despedir de 2026, escolher o rumo e fazer uma promessa. A cada resposta, o dia clareia.">
+<meta name="theme-color" content="#0F2138">
+<meta property="og:title" content="Tridente Metas 2027">
+<meta property="og:description" content="Três passos para se despedir de 2026, escolher o rumo e fazer uma promessa. A cada resposta, o dia clareia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://tridenteai.github.io/metas2027/">
+<meta property="og:image" content="https://tridenteai.github.io/metas2027/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/bellefair-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="mar" aria-hidden="true"></canvas>
+  <p id="eco" aria-hidden="true"></p>
+  <section id="inicio" hidden>
+    <a class="logo" href="https://tridente.ag" target="_blank" rel="noopener"><img src="tridente-branco.svg" width="1988" height="467" alt="Tridente"></a>
+    <h1 tabindex="-1"><span>Metas</span> <span>2027</span></h1>
+    <p class="abre">Três passos: despedir-se de 2026, escolher o rumo e fazer uma promessa. No fim, você descobre seu tipo de ano e leva uma imagem para compartilhar.</p>
+    <form id="form-cor">
+      <fieldset>
+        <legend>Com que cor você entra no ano?</legend>
+        <div id="cores"></div>
+        <p id="quer" role="status"></p>
+      </fieldset>
+      <button class="forte">Começar</button>
+    </form>
+  </section>
+
+  <section id="onda" hidden>
+    <div class="trilho">
+      <button type="button" class="leve" id="voltar">Voltar</button>
+      <span id="conta" aria-live="polite"></span>
+    </div>
+    <ol id="passos"></ol>
+    <form id="form-meta">
+      <h2 tabindex="-1" id="pergunta"></h2>
+      <div id="nota" hidden>
+        <output id="numero" for="regua"></output>
+        <input id="regua" type="range" min="0" max="10" step="1" aria-labelledby="pergunta">
+        <p id="comentario"></p>
+      </div>
+      <div id="duelo" role="group" aria-labelledby="pergunta" hidden></div>
+      <div id="texto" hidden>
+        <input id="meta" autocomplete="off" enterkeyhint="go" placeholder="Escreva a sua" aria-labelledby="pergunta" aria-describedby="aviso">
+        <p id="aviso" role="status"></p>
+        <div id="ideias" role="group" aria-label="Ideias prontas: um toque já responde"></div>
+      </div>
+      <button type="button" id="prometer" hidden><span>Segure para prometer</span></button>
+      <div class="acoes">
+        <button class="forte" id="continuar">Continuar</button>
+        <button type="button" id="passar"></button>
+      </div>
+    </form>
+    <div id="tipo" hidden>
+      <p>Seu 2027 é do tipo</p>
+      <h2 tabindex="-1"></h2>
+      <p id="tipo-frase"></p>
+      <button type="button" class="forte" id="seguir">Continuar</button>
+    </div>
+  </section>
+
+  <section id="fim" hidden>
+    <div class="quadro"><img id="poster" alt=""></div>
+    <div class="lado">
+      <h2 tabindex="-1" id="fecho">O sol nasceu. Pode vir, 2027.</h2>
+
+      <label for="nome">Seu primeiro nome, se quiser assinar</label>
+      <input id="nome" autocomplete="given-name" maxlength="16">
+
+      <fieldset>
+        <legend id="modo"></legend>
+        <div id="segredos"></div>
+        <button type="button" class="leve" id="mudar"></button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tamanho</legend>
+        <div class="formatos">
+          <label><input type="radio" name="formato" value="story" checked><span>Story</span></label>
+          <label><input type="radio" name="formato" value="feed"><span>Feed</span></label>
+        </div>
+      </fieldset>
+
+      <div class="acoes">
+        <p id="aviso-poster" role="status"></p>
+        <button type="button" class="forte" id="compartilhar">Compartilhar pôster</button>
+        <button type="button" class="leve" id="baixar">Baixar imagem</button>
+      </div>
+      <button type="button" class="leve" id="link">Copiar link para pôr no story</button>
+
+      <form id="form-email">
+        <label for="email">Mandar para o meu e-mail</label>
+        <div class="linha">
+          <input id="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+          <button class="forte">Escrever e-mail</button>
+        </div>
+        <p id="ajuda-email">Vai a lista completa, com os segredos. Seu app de e-mail abre com tudo escrito e você toca em enviar.</p>
+        <p id="aviso-email" role="status" hidden>Não abriu? <a id="gmail" target="_blank" rel="noopener">Use o Gmail</a> ou <button type="button" class="leve" id="copiar">copie o texto</button>.</p>
+      </form>
+
+      <p class="rodape">Suas respostas ficam só neste aparelho. <button type="button" class="leve" id="recomecar">Apagar e começar de novo</button></p>
+      <a class="logo" href="https://tridente.ag" target="_blank" rel="noopener"><img src="tridente-branco.svg" width="1988" height="467" alt="Tridente"></a>
+    </div>
+  </section>
+
+</main>
+<noscript>Para ver o amanhecer, ative o JavaScript do navegador.</noscript>
+</body>
+</html>
