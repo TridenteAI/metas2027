@@ -333,8 +333,16 @@ $('copiar').onclick = async () => {
 };
 $('gmail').onclick = () => { $('gmail').href = linkGmail($('email').value.trim(), mensagem()); };
 $('mudar').onclick = () => { editando = !editando; montarFim(); };
+// Pede o segundo toque no próprio botão: o confirm() do navegador pode vir bloqueado dentro de outros apps.
+let certeza;
+function rotular(texto) { clearTimeout(certeza); certeza = 0; $('recomecar').lastElementChild.textContent = texto; }
 $('recomecar').onclick = () => {
-  if (!confirm('Apagar suas respostas deste aparelho?')) return;
+  if (!certeza) {
+    rotular('Apagar e recomeçar?');
+    certeza = setTimeout(() => rotular('Fazer de novo'), 4000);
+    return;
+  }
+  rotular('Fazer de novo');
   estado = { ...novo(), cor: estado.cor }; editando = false;
   $('email').value = ''; $('aviso-email').hidden = true; $('aviso-poster').textContent = '';
   guardar(); mostrar();
